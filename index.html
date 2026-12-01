@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Tenang PIK-R — Teman Belajar & Anti-Stres Ujian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #4a7c59;
+      --primary-light: #e8f1eb;
+      --text: #2b3a32;
+      --muted: #64746b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #4a7c59, #689f77);
+      color: white;
+      text-align: center;
+      padding: 44px 20px 64px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+    }
+
+    .org-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      opacity: 0.92;
+      max-width: 580px;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    #quote-text {
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #f0f7f2;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #3b6548;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: -28px auto 0;
+      padding: 0 18px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p.subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Breathing Circle */
+    .breath-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      transition: transform 4s ease-in-out;
+      margin-bottom: 18px;
+    }
+
+    .circle.expand {
+      transform: scale(1.35);
+      background: #d5e8dc;
+    }
+
+    /* To-Do List */
+    .todo-input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .todo-input-group input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid #dce5df;
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .todo-input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    ul.todo-list {
+      list-style: none;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    ul.todo-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    ul.todo-list li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .todo-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 8px;
+      font-size: 1rem;
+    }
+
+    /* Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .tip-item {
+      background: var(--primary-light);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .tip-item h3 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .tip-item p {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: none;
+    }
+
+    .video-box p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Let It Out Box */
+    textarea.stress-box {
+      width: 100%;
+      height: 90px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dce5df;
+      resize: none;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      transition: opacity 0.6s ease;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 0 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO & MOTIVASI -->
+  <header>
+    <div class="org-badge">🌿 Ruang Aman & Dukungan Sebaya • PIK-R [Nama Sekolah]</div>
+    <h1>Ruang Tenang Menjelang Ujian</h1>
+    <p>Tarik napas dulu. Kamu tidak harus sempurna dan tidak harus berjuang sendirian—PIK-R hadir menemani proses belajarmu.</p>
+    <div class="quote-box">
+      <p id="quote-text">"Kamu tidak harus menyelesaikan semuanya malam ini. Cukup selesaikan satu bab kecil dengan tenang."</p>
+      <button class="btn" onclick="newQuote()">✨ Ganti Kata Penyemangat</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BARIS 1: TO-DO LIST & LATIHAN NAPAS -->
+    <div class="grid-2">
+      <!-- To-Do List -->
+      <section class="card">
+        <h2>📝 Target Belajar Hari Ini</h2>
+        <p class="subtitle">Tulis 3–5 target kecil saja biar nggak kewalahan. Otomatis tersimpan!</p>
+        <div class="todo-input-group">
+          <input type="text" id="todo-input" placeholder="Contoh: Review rangkuman Bab 3..." onkeypress="if(event.key==='Enter') addTodo()">
+          <button class="btn btn-primary" onclick="addTodo()">Tambah</button>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+      </section>
+
+      <!-- Breathing Exercise -->
+      <section class="card">
+        <h2>🫁 Jeda Pernapasan 1 Menit</h2>
+        <p class="subtitle">Kalau mulai panik atau jantung berdebar, ikuti lingkaran ini sebentar.</p>
+        <div class="breath-wrapper">
+          <div class="circle" id="breath-circle">Siap?</div>
+          <button class="btn btn-primary" id="breath-btn" onclick="toggleBreath()">Mulai Relaksasi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- BARIS 2: TIPS & TRIK ANTI-STRES -->
+    <section class="card">
+      <h2>💡 Tips & Trik Belajar Tanpa Burnout</h2>
+      <p class="subtitle">Strategi simpel supaya materi lebih nempel tanpa harus begadang semalaman.</p>
+      <div class="tips-grid">
+        <div class="tip-item">
+          <h3>⏱️ Teknik 25–5 (Pomodoro)</h3>
+          <p>Fokus belajar 25 menit tanpa pegang HP, lalu istirahat 5 menit untuk minum atau peregangan.</p>
+        </div>
+        <div class="tip-item">
+          <h3>🗣️ Jelaskan Ulang (Feynman)</h3>
+          <p>Coba jelaskan materi pakai bahasamu sendiri seolah sedang mengajari teman. Kalau lancar, berarti sudah paham!</p>
+        </div>
+        <div class="tip-item">
+          <h3>😴 Tidur Minimal 7 Jam</h3>
+          <p>Otak memindahkan hafalan ke memori jangka panjang saat kita tidur. Begadang justru bikin materi mudah lupa.</p>
+        </div>
+        <div class="tip-item">
+          <h3>📵 Puasa Sosmed H-1 Jam</h3>
+          <p>Hindari membandingkan kesiapan belajarmu dengan update teman di media sosial tepat sebelum ujian dimulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARIS 3: POJOK MUSIK & KOTAK PELAMPIASAN -->
+    <div class="grid-2">
+      <!-- Musik -->
+      <section class="card">
+        <h2>🎧 Pojok Musik Fokus</h2>
+        <p class="subtitle">Putar alunan Lo-Fi / instrumental pelan sambil ngerjain latihan soal.</p>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator" width="100%" height="232" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+
+      <!-- Kotak Pelampiasan -->
+      <section class="card">
+        <h2>🍃 Kotak Lepas Beban</h2>
+        <p class="subtitle">Tulis kekhawatiran atau rasa capekmu di sini. Tidak disimpan di mana pun—cukup lepaskan.</p>
+        <textarea class="stress-box" id="stress-input" placeholder="Tulis apa saja yang bikin kepikiran hari ini..."></textarea>
+        <button class="btn btn-primary" onclick="releaseStress()">🔥 Lepaskan & Legakan</button>
+        <p id="release-msg" style="font-size:0.85rem; color:var(--primary); margin-top:8px;"></p>
+      </section>
+    </div>
+
+    <!-- BARIS 4: GALERI VIDEO UCAPAN -->
+    <section class="card">
+      <h2>💌 Video Ucapan Semangat untuk Kalian</h2>
+      <p class="subtitle">Pesan penyemangat dari guru, pengurus PIK-R, dan teman-teman. Kalian nggak berjuang sendirian!</p>
+      <div class="video-grid">
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" title="Ucapan Semangat 1" allowfullscreen></iframe>
+          <p>Pesan Semangat dari Bapak/Ibu Guru</p>
+        </div>
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="Ucapan Semangat 2" allowfullscreen></iframe>
+          <p>Dukungan Hangat dari Teman-Teman & PIK-R</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Dibuat oleh <strong>PIK-R [Nama Sekolah]</strong> untuk seluruh warga sekolah • Jaga kesehatan fisik & mentalmu ya! ✨
+  </footer>
+
+  <script>
+    const quotes = [
+      "Kamu tidak harus menyelesaikan semuanya malam ini. Cukup selesaikan satu bab kecil dengan tenang.",
+      "Istirahat bukan berarti malas. Baterai HP saja butuh di-charge, apalagi otakmu.",
+      "Nilai di kertas itu penting, tapi kesehatan mental dan kejujuranmu jauh lebih berharga.",
+      "Progres sekecil apa pun hari ini tetap lebih baik daripada tidak melangkah sama sekali.",
+      "Jangan panik melihat orang lain sudah belajar jauh. Fokus saja pada ritmemu sendiri.",
+      "Tarik napas, minum air putih, dan percayalah pada usaha yang sudah kamu cicil."
+    ];
+
+    function newQuote() {
+      const qEl = document.getElementById('quote-text');
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      qEl.textContent = `"${random}"`;
+    }
+
+    let todos = JSON.parse(localStorage.getItem('examTodos')) || [
+      { text: "Minum segelas air putih sebelum mulai", done: false },
+      { text: "Review catatan inti 1 mata pelajaran", done: false }
+    ];
+
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      list.innerHTML = '';
+      todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+        if (todo.done) li.classList.add('done');
+        li.innerHTML = `
+          <span onclick="toggleTodo(${index})" style="cursor:pointer; flex:1;">${todo.done ? '✅' : '⬜'} ${todo.text}</span>
+          <div class="todo-actions">
+            <button onclick="deleteTodo(${index})" title="Hapus">🗑️</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+      localStorage.setItem('examTodos', JSON.stringify(todos));
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todo-input');
+      if (!input.value.trim()) return;
+      todos.push({ text: input.value.trim(), done: false });
+      input.value = '';
+      renderTodos();
+    }
+
+    function toggleTodo(index) {
+      todos[index].done = !todos[index].done;
+      renderTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      renderTodos();
+    }
+
+    renderTodos();
+
+    let breathInterval = null;
+    function toggleBreath() {
+      const circle = document.getElementById('breath-circle');
+      const btn = document.getElementById('breath-btn');
+
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        circle.classList.remove('expand');
+        circle.textContent = 'Siap?';
+        btn.textContent = 'Mulai Relaksasi';
+        return;
+      }
+
+      btn.textContent = 'Berhenti';
+      let inhale = true;
+      const runCycle = () => {
+        if (inhale) {
+          circle.classList.add('expand');
+          circle.textContent = 'Tarik Napas...';
+        } else {
+          circle.classList.remove('expand');
+          circle.textContent = 'Buang Pelan...';
+        }
+        inhale = !inhale;
+      };
+      runCycle();
+      breathInterval = setInterval(runCycle, 4000);
+    }
+
+    function releaseStress() {
+      const box = document.getElementById('stress-input');
+      const msg = document.getElementById('release-msg');
+      if (!box.value.trim()) return;
+      box.style.opacity = '0';
+      setTimeout(() => {
+        box.value = '';
+        box.style.opacity = '1';
+        msg.textContent = '✨ Beban pikiranmu sudah dilepaskan. Yuk tarik napas dan lanjut pelan-pelan!';
+      }, 600);
+    }
+  </script>
+</body>
+</html>
